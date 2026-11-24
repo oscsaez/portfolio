@@ -13,14 +13,9 @@ import { projects } from '../data/projects.js';
 
   <section id="projects" class="py-12">
     <h2 class="mb-8 text-3xl font-bold tracking-tight text-slate-200">Mis Proyectos</h2>
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-1 lg:grid-cols-1">
       {projects.map((project) => (
-        <ProjectCard 
-          title={project.title}
-          description={project.description}
-          link={project.link}
-          technologies={project.technologies}
-        />
+        <ProjectCard project={project} />
       ))}
     </div>
   </section>

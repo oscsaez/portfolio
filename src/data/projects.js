@@ -1,14 +1,25 @@
 export const projects = [
   {
-    title: "E-Commerce de Zapatillas",
-    description: "Tienda online creada con React y Tailwind.",
-    link: "https://github.com/tu-usuario/proyecto-1",
-    technologies: ["React", "CSS", "Node.js"]
+    title: "PokeTactics",
+    description: "Aplicación android para gestionar equipos pokemon estratégicos. Por el momento es una aplicación para consultar información sobre cualquier pokemon.",
+    front: {
+      title: "Aplicación Android",
+      link: "https://github.com/oscsaez/testdex",
+      technologies: ["Kotlin", "Jetpack Compose", "Realm", "Ktor"]
+    },
+    back: {
+      title: "API backend",
+      link: "https://github.com/oscsaez/poke-tactics-api",
+      technologies: ["C#", ".NET", "EntityFramework", "MySQL"]
+    },
   },
   {
-    title: "App de Gestión de Tareas",
-    description: "Aplicación web para organizar proyectos diarios.",
-    link: "https://github.com/tu-usuario/proyecto-2",
-    technologies: ["Astro", "JavaScript"]
+    title: "Este portfolio",
+    description: "Aplicación web creada para este portfolio",
+    back: null,
+    front: {
+      link: "https://github.com/oscsaez/portfolio",
+      technologies: ["Astro", "JavaScript"]
+    }
   }
 ];
