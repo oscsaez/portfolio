@@ -1,27 +1,11 @@
 ---
 const actualYear = new Date().getFullYear();
-
-const socialMedia = [
-  { name: "GitHub", url: "https://github.com/oscsaez" },
-  { name: "LinkedIn", url: "https://www.linkedin.com/in/%C3%B3scar-s%C3%A1ez-gonz%C3%A1lez-557241291/" },
-  { name: "Email", url: "mailto:oscar.saegon@gmail.com" }
-];
 ---
 
 <footer class="mt-20 border-t border-zinc-800/80 bg-terminal-bg py-8">
   <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-sm text-zinc-400 sm:flex-row">
-    <p class="font-medium text-white">
-      © {actualYear} Óscar Sáez González.
+    <p class="font-medium text-zinc-400">
+      © {actualYear} Óscar Sáez González · exit 0
     </p>
-
-    <ul class="flex items-center gap-6">
-      {socialMedia.map((red) => (
-        <li>
-          <a href={red.url} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-terminal-accent-hover">
-            {red.name}
-          </a>
-        </li>
-      ))}
-    </ul>
   </div>
 </footer>
