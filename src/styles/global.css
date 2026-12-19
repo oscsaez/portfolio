@@ -1,1 +1,31 @@
 @import "tailwindcss";
+
+@theme {
+    --color-terminal-bg: #090d0a;       /* Principal background */
+    --color-terminal-surface: #0d110e;  /* Cards and windows background */
+    --color-terminal-elevated: #121713; /* Tags and buttons background */
+    --color-terminal-accent: #4ade80;   /* Principal neon green */
+    --color-terminal-accent-hover: #22c55e;
+
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-terminal-bg);
+        font-family: var(--font-mono);
+        background-image:
+            linear-gradient(to right, color-mix(in srgb, var(--color-terminal-accent) 4%, transparent) 1px, transparent 1px),
+            linear-gradient(to bottom, color-mix(in srgb, var(--color-terminal-accent) 4%, transparent) 1px, transparent 1px);
+        background-size: 48px 48px;
+    }
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+.cursor-blink {
+    animation: blink 1.1s infinite;
+}
