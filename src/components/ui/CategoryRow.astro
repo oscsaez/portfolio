@@ -1,0 +1,16 @@
+---
+const { category } = Astro.props;
+---
+<article class="rounded-md border border-zinc-800/90 bg-terminal-surface p-6 transition-colors hover:border-terminal-accent/50">
+  <h3 class="text-sm font-semibold text-white">
+    <span class="text-terminal-accent">#</span> {category.label}
+  </h3>
+
+  <ul class="mt-4 flex flex-wrap gap-2">
+    {category.items.map((item) => (
+      <li class="rounded-[3px] border border-zinc-800 bg-terminal-elevated px-2.5 py-1 text-xs text-zinc-300">
+        {item}
+      </li>
+    ))}
+  </ul>
+</article>
