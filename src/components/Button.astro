@@ -7,12 +7,12 @@ const {
     ...rest
 } = Astro.props
 
-const baseStyles = "inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-center text-sm font-semibold transition-colors";
+const baseStyles = "inline-flex items-center justify-center gap-2 rounded px-6 py-3 text-center text-xs font-bold tracking-wide transition-all sm:text-sm";
 
 const variants = {
-  primary: "bg-sky-500 text-slate-950 hover:bg-sky-400",
-  backend: "border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 hover:text-white",
-  secondary: "border border-slate-700 bg-slate-800 text-slate-200 hover:border-sky-500 hover:text-white"
+  primary: "bg-terminal-accent px-6 py-3 text-xs font-bold tracking-wide text-black shadow-[0_0_25px_rgba(74,222,128,0.3)] hover:bg-terminal-accent-hover sm:text-sm",
+  secondary: "border border-zinc-800 bg-terminal-surface px-6 py-3 text-xs font-bold text-zinc-300 hover:border-terminal-accent/60 hover:text-white sm:text-sm",
+  terciary: "border border-zinc-800 bg-terminal-elevated px-4 py-2 text-xs font-normal text-zinc-400 hover:border-terminal-accent/60 hover:bg-zinc-900"
 };
 
 const classes = `${baseStyles} ${variants[variant]} ${className}`;
