@@ -24,6 +24,8 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies and build Astro
+        env:
+          PUBLIC_CF_BEACON_TOKEN: ${{ secrets.PUBLIC_CF_BEACON_TOKEN }}
         run: |
           npm ci
           npm run build
