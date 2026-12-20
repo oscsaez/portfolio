@@ -23,6 +23,6 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# Configuración local de editores e IDEs (opcional pero recomendado)
+# Local configuration of IDEs
 .vscode/
 .idea/
