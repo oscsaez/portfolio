@@ -1,0 +1,22 @@
+---
+const {
+  position = 'top',
+  heightClass = 'h-300',
+  intensity = 16,
+  class: className = ''
+} = Astro.props;
+
+const isTop = position === 'top';
+const origin = isTop ? '50% 0%' : '50% 100%';
+const placementClass = isTop ? 'top-0' : 'bottom-0';
+---
+<div 
+  aria-hidden="true"
+  class:list={[
+    'pointer-events-none absolute inset-x-0 -z-10',
+    placementClass,
+    heightClass,
+    className
+  ]}
+  style={`background: radial-gradient(ellipse 80% 65% at ${origin}, color-mix(in srgb, var(--color-terminal-accent) ${intensity}%, transparent), color-mix(in srgb, var(--color-terminal-bg) 65%, transparent) 65%, transparent 100%);`}
+></div>
