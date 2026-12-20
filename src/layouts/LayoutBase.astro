@@ -4,6 +4,8 @@ import Footer from '../components/Footer.astro';
 import '../styles/global.css' 
 
 const { title = "Portfolio de Óscar Sáez González" } = Astro.props;
+const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+const cfBeaconConfig = JSON.stringify({ token: cfToken });
 ---
 
 <html lang="es" class="scroll-smooth">
@@ -21,5 +23,12 @@ const { title = "Portfolio de Óscar Sáez González" } = Astro.props;
       <slot />
     </main>
     <Footer />
+
+    {import.meta.env.PROD && (
+      <script 
+        type='module' src='https://static.cloudflareinsights.com/beacon.min.js' 
+        data-cf-beacon={cfBeaconConfig}
+      ></script>
+    )}
   </body>
 </html>
