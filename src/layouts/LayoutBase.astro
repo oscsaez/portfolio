@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css' 
+import Snackbar from '../components/ui/Snackbar.astro';
 
 const { title = "Portfolio de Óscar Sáez González" } = Astro.props;
 const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
@@ -23,6 +24,7 @@ const cfBeaconConfig = JSON.stringify({ token: cfToken });
       <slot />
     </main>
     <Footer />
+    <Snackbar />
 
     {import.meta.env.PROD && (
       <script 

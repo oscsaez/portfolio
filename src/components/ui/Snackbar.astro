@@ -1,0 +1,74 @@
+---
+---
+<div
+  id="snackbar"
+  role="status"
+  aria-live="polite"
+  class="pointer-events-none fixed inset-x-0 bottom-6 z-50 translate-y-full opacity-0 transition-all duration-300"
+>
+  <div class="mx-auto w-full max-w-6xl px-6">
+    <div class="flex items-center justify-between gap-4 rounded-md border border-terminal-accent/50 bg-terminal-surface px-5 py-3 text-xs text-zinc-200 shadow-2xl sm:text-sm">
+      <div class="flex items-center gap-3">
+        <span class="text-terminal-accent">$</span>
+        <span id="snackbar-text">Repositorio temporalmente inaccesible.</span>
+      </div>
+      <button
+        type="button"
+        id="snackbar-close-button"
+        aria-label="Cerrar aviso"
+        class="ml-2 text-zinc-500 transition-colors hover:text-white"
+      >
+      x
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const snackbar = document.getElementById('snackbar');
+  const textElement = document.getElementById('snackbar-text');
+  const closeButton = document.getElementById('snackbar-close-button');
+  let hideTimeout: number | undefined;
+
+  function showSnackbar(message?: string) {
+    if (!snackbar || !textElement) {
+      return;
+    }
+
+    if (message) {
+      textElement.textContent = message;
+    }
+
+    snackbar.classList.remove('pointer-events-none', 'translate-y-full', 'opacity-0');
+    snackbar.classList.add('pointer-events-auto', 'translate-y-0', 'opacity-100');
+
+    window.clearTimeout(hideTimeout);
+    hideTimeout = window.setTimeout(hideSnackbar, 3500);
+  }
+
+  function hideSnackbar() {
+    if (!snackbar) {
+      return;
+    }
+
+    snackbar.classList.remove('pointer-events-auto', 'translate-y-0', 'opacity-100');
+    snackbar.classList.add('pointer-events-none', 'translate-y-full', 'opacity-0');
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement | null)?.closest('[data-snackbar-msg]');
+
+    if (!target) {
+      return;
+    }
+
+    e.preventDefault();
+    const msg = target.getAttribute('data-snackbar-msg') || 'Repositorio temporalmente inaccesible.';
+    showSnackbar(msg);
+  });
+
+  closeButton?.addEventListener('click', () => {
+    window.clearTimeout(hideTimeout);
+    hideSnackbar();
+  });
+</script>
