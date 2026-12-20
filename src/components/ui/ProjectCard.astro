@@ -68,25 +68,49 @@ const hasFrontAndBack = project.front !== null && project.back !== null;
   <!-- 3. Buttons -->
   <div class="mt-auto flex flex-col gap-3 pt-6 sm:flex-row">
     {project.front !== null && (
-      <Button 
-        href={project.front.link}
-        variant="secondary"
-        class="flex-1"
-      >
-        <span>git clone <strong class="font-bold text-white">frontend</strong></span>
-        <span aria-hidden="true" class="text-zinc-400">↗</span>
-      </Button>
+      project.front.link ? (
+        <Button 
+          href={project.front.link}
+          variant="secondary"
+          class="flex-1"
+        >
+          <span>git clone <strong class="font-bold text-white">frontend</strong></span>
+          <span aria-hidden="true" class="text-zinc-400">↗</span>
+        </Button>
+      ) : (
+        <Button
+          variant="secondary"
+          disabled
+          data-snackbar-msg={`error: repositorio frontend de ${project.title} inaccesible por el momento`}
+          class="flex-1 cursosr-pointer opacity-75"
+        >
+          <span>git clone <strong class="font-bold text-white">frontend</strong></span>
+          <span aria-hidden="true" class="text-zinc-500">🔒</span>
+        </Button>
+      )
     )}
 
     {project.back !== null && (
-      <Button 
-        href={project.back.link}
-        variant="terciary"
-        class="flex-1"
-      >
-        <span>git clone <strong class="font-bold text-white">backend</strong></span>
-        <span aria-hidden="true" class="text-zinc-400">↗</span>
-      </Button>
+      project.back.link ? (
+        <Button 
+          href={project.back.link}
+          variant="terciary"
+          class="flex-1"
+        >
+          <span>git clone <strong class="font-bold text-white">backend</strong></span>
+          <span aria-hidden="true" class="text-zinc-400">↗</span>
+        </Button>
+      ) : (
+        <Button
+          variant="terciary"
+          disabled
+          data-snackbar-msg={`error: repositorio backend de ${project.title} inaccesible por el momento`}
+          class="flex-1 cursosr-pointer opacity-75"
+        >
+          <span>git clone <strong class="font-bold text-white">backend</strong></span>
+          <span aria-hidden="true" class="text-zinc-500">🔒</span>
+        </Button>
+      )
     )}
   </div>
 </article>

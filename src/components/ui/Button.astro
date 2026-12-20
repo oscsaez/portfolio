@@ -4,6 +4,7 @@ const {
     variant = "primary",
     target = "_blank",
     class: className = "",
+    disabled = false,
     ...rest
 } = Astro.props
 
@@ -20,11 +21,21 @@ const rel = target === "_blank" ? "noopener noreferrer" : undefined;
 ---
 
 {href ? (
-  <a href={href} target={target} rel={rel} class={classes} {...rest}>
+  <a 
+    href={href} 
+    target={target} 
+    rel={rel} 
+    class={classes} 
+    {...rest}
+  >
     <slot />
   </a>
 ) : (
-  <button class={classes} {...rest}>
+  <button 
+    type="button"
+    aria-disabled={disabled ? 'true' : undefined}
+    class={classes} 
+    {...rest}>
     <slot />
   </button>
 )}
